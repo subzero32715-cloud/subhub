@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBhub</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;font-family:'Trebuchet MS','Segoe UI',sans-serif;color:#e8f6ff;
+    background:radial-gradient(ellipse at top,#0e2a47 0%,#060d1a 60%,#02050c 100%);
+    overflow-x:hidden;
+  }
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 20px 60px}
+  h1{
+    text-align:center;font-size:clamp(3rem,10vw,6rem);letter-spacing:6px;font-weight:900;
+    background:linear-gradient(90deg,#4fd8ff,#fff,#4fd8ff);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 4s linear infinite;
+    filter:drop-shadow(0 0 18px rgba(79,216,255,.55));
+  }
+  @keyframes shine{to{background-position:200% center}}
+  .tag{text-align:center;color:#7fb8d6;margin:6px 0 30px;letter-spacing:3px;font-size:.9rem}
+  .about{
+    background:rgba(20,50,80,.45);border:1px solid rgba(79,216,255,.35);border-radius:18px;
+    padding:22px 26px;backdrop-filter:blur(8px);box-shadow:0 0 30px rgba(79,216,255,.12);
+    line-height:1.65;text-align:center;margin-bottom:34px;
+  }
+  .about b{color:#4fd8ff}
+  h2{text-align:center;margin-bottom:18px;color:#9fdcf5;letter-spacing:4px;font-size:1rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  a.btn{
+    display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;
+    padding:18px 20px;border-radius:14px;font-weight:700;font-size:1.05rem;
+    background:linear-gradient(135deg,#123a63,#0a2240);border:1px solid rgba(79,216,255,.4);
+    transition:transform .15s,box-shadow .15s,border-color .15s;
+  }
+  a.btn:hover{transform:translateY(-4px) scale(1.03);border-color:#4fd8ff;box-shadow:0 8px 28px rgba(79,216,255,.4)}
+  a.btn:active{transform:scale(.97)}
+  a.btn .ic{font-size:1.8rem}
+  a.btn small{display:block;font-weight:400;color:#8ec3de;font-size:.78rem}
+  a.yt{grid-column:1/-1;justify-content:center;background:linear-gradient(135deg,#b3121f,#6e0a12);border-color:#ff5a66}
+  a.yt:hover{box-shadow:0 8px 28px rgba(255,60,75,.5);border-color:#ff8a92}
+  footer{text-align:center;margin-top:40px;color:#5d8aa3;font-size:.8rem}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <h1>SUBhub</h1>
+  <div class="tag">❄ THE HOME OF ALL SUBZERO GAMES ❄</div>
+
+  <div class="about">
+    <b>Subzero32715</b> is a YouTuber and indie game creator who builds his own browser games
+    and shares them with the community. From multiplayer party games to survival and clicker
+    adventures, everything is playable right in your browser. Pick a game below and jump in!
+  </div>
+
+  <h2>— GAMES —</h2>
+  <div class="grid">
+    <a class="btn" href="https://subzero32715-cloud.github.io/sublet/" target="_blank" rel="noopener"><span class="ic">🎮</span><span>Sublet<small>Multiplayer party game</small></span></a>
+    <a class="btn" href="https://subzero32715-cloud.github.io/survive-the-night/" target="_blank" rel="noopener"><span class="ic">🌙</span><span>Survive the Night<small>Outlast the dark</small></span></a>
+    <a class="btn" href="https://subzero32715-cloud.github.io/survive-the-night-2/" target="_blank" rel="noopener"><span class="ic">🔦</span><span>Survive the Night 2<small>The sequel</small></span></a>
+    <a class="btn" href="https://subzero32715-cloud.github.io/Fortnite.clicker/" target="_blank" rel="noopener"><span class="ic">🖱️</span><span>Fortnite Clicker<small>Click to win</small></span></a>
+    <a class="btn" href="https://subzero32715-cloud.github.io/subchat/" target="_blank" rel="noopener"><span class="ic">💬</span><span>SubChat<small>Chat with others</small></span></a>
+    <a class="btn" href="https://subzero32715.github.io/super-clicker/" target="_blank" rel="noopener"><span class="ic">⚡</span><span>Super Clicker<small>Click faster</small></span></a>
+    <a class="btn yt" href="https://www.youtube.com/@Subzero32715" target="_blank" rel="noopener"><span class="ic">▶️</span><span>Subzero32715 on YouTube<small>Subscribe!</small></span></a>
+  </div>
+  <footer>SUBhub • made for Subzero32715 fans</footer>
+</div>
+
+<script>
+const c=document.getElementById('snow'),x=c.getContext('2d');
+let W,H,f=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+rs();addEventListener('resize',rs);
+for(let i=0;i<90;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+.8,s:Math.random()*1+.4,d:Math.random()*Math.PI*2});
+(function loop(){
+  x.clearRect(0,0,W,H);x.fillStyle='rgba(220,245,255,.8)';
+  for(const p of f){
+    p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.5;
+    if(p.y>H){p.y=-5;p.x=Math.random()*W}
+    x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
